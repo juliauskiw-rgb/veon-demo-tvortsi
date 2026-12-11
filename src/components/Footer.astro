@@ -1,0 +1,24 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+const nav = [
+  ["Ступені", "#stupeni"], ["Підхід", "#pidkhid"], ["День у школі", "#den"], ["Вартість", "#vartist"],
+  ["Грант", "#grant"], ["Вступ", "#vstup"], ["Контакти", "#kontakty"],
+];
+---
+<footer class="site-footer">
+  <div class="container site-footer__in">
+    <Logo width={112} />
+    <nav aria-label="Розділи сторінки">
+      <ul class="site-footer__list">
+        {nav.map(([t, h]) => <li><a class="link" href={h}>{t}</a></li>)}
+      </ul>
+    </nav>
+    <ul class="site-footer__list site-footer__legal">
+      <li><FutureLink note="Розділ у розробці">Нормативні документи</FutureLink></li>
+      <li><FutureLink note="Розділ у розробці">Договір оферти</FutureLink></li>
+      <li><FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink></li>
+    </ul>
+    <p class="site-footer__copy">© 2026 Приватна школа повного дня ТВОРЦІ, Львів</p>
+  </div>
+</footer>

@@ -1,0 +1,10 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/img/logo.png";
+interface Props { width?: number; priority?: boolean; class?: string; }
+const { width = 96, priority = false, class: cls } = Astro.props;
+const height = Math.round((width * logo.height) / logo.width);
+---
+<a class:list={["logo", cls]} href="#top" aria-label="ТВОРЦІ — на початок сторінки">
+  <Image src={logo} alt="ТВОРЦІ" width={width} height={height} widths={[width, width * 2]} sizes={`${width}px`} format="webp" quality={85} loading={priority ? "eager" : "lazy"} decoding="async" />
+</a>

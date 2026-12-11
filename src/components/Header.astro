@@ -1,0 +1,30 @@
+---
+import Logo from "./Logo.astro";
+import Button from "./Button.astro";
+const nav = [
+  ["Ступені", "#stupeni"], ["Підхід", "#pidkhid"], ["День у школі", "#den"], ["Вартість", "#vartist"],
+  ["Грант", "#grant"], ["Вступ", "#vstup"], ["Контакти", "#kontakty"],
+];
+---
+<header class="site-header" data-rec="R-U001">
+  <div class="site-header__in container">
+    <Logo width={64} priority />
+    <nav class="menu" id="menu" aria-label="Головне меню">
+      <ul class="menu__list">
+        {nav.map(([t, h]) => <li><a class="menu__link" href={h}>{t}</a></li>)}
+      </ul>
+      <div class="menu__actions">
+        <Button href="tel:+380680109922" variant="ghost">Подзвонити</Button>
+        <Button href="https://t.me/tvortsi_school" variant="lime" external>Написати в Telegram</Button>
+      </div>
+    </nav>
+    <a class="site-header__tel" href="tel:+380680109922">+38 (068) 010 99 22</a>
+    <Button class="site-header__tg" href="https://t.me/tvortsi_school" variant="lime" external>Написати в Telegram</Button>
+    <a class="icon-btn icon-btn--tel" href="tel:+380680109922" aria-label="Подзвонити: +38 (068) 010 99 22">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+    <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню">
+      <span class="burger__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>

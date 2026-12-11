@@ -1,0 +1,6 @@
+---
+// Кнопка-посилання: primary (чорнило), lime (лайм + межа чорнила), ghost (контур)
+interface Props { href: string; variant?: "primary" | "lime" | "ghost"; external?: boolean; class?: string; label?: string; }
+const { href, variant = "lime", external = false, class: cls, label } = Astro.props;
+---
+<a class:list={["btn", `btn--${variant}`, cls]} href={href} aria-label={label} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}><slot /></a>
