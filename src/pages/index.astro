@@ -1,4 +1,6 @@
 ---
+import bitterUrl from "../fonts/bitter-cyrillic-wght-normal.woff2?url";
+import jostUrl from "../fonts/jost-cyrillic-wght-normal.woff2?url";
 import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Section from "../components/Section.astro";
@@ -32,9 +34,9 @@ const jsonLd = {
 ---
 <Base lang="uk" title="ТВОРЦІ — приватна школа повного дня у Львові" description="Початкова школа 0–4, гімназія 5–9 і підготовка до школи у Львові. Пн–Пт 8:00–19:00, Cambridge-англійська, театр, власна кухня. Вступ 2026/2027 у 5–7 класи.">
   <Fragment slot="head">
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preload" href="/fonts/bitter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/jost-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}favicon.png`} />
+    <link rel="preload" href={bitterUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jostUrl} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#FFFFFF" />
     <script type="application/ld+json" data-rec="R-S002" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
